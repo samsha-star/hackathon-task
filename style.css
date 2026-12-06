@@ -1,0 +1,374 @@
+/* ==========================================================================
+   SAHULAT — Custom Stylesheet (style.css)
+   Pure CSS3 styles paired with Tailwind CSS CDN in index.html
+   Official Palette:
+     Green: #1E7A3E | Fresh Green: #2E9B4F | Blue: #1D5FA8
+     Dark Navy: #0F2A4A | Mint: #F3F8F4 | White: #FFFFFF | Body: #2B3644
+   ========================================================================== */
+
+:root {
+  --sahulat-green: #1E7A3E;
+  --sahulat-fresh-green: #2E9B4F;
+  --sahulat-blue: #1D5FA8;
+  --sahulat-navy: #0F2A4A;
+  --sahulat-mint: #F3F8F4;
+  --sahulat-white: #FFFFFF;
+  --sahulat-body: #2B3644;
+  --sahulat-muted: #556575;
+  --sahulat-border: #D9E5DD;
+}
+
+/* Global Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--sahulat-body);
+  background-color: var(--sahulat-white);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--sahulat-body);
+  background-color: var(--sahulat-white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--sahulat-navy);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Remove default arrow on HTML5 mobile menu <details> */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ==========================================================================
+   Section Surfaces & Gradients
+   ========================================================================== */
+.hero-surface {
+  background:
+    radial-gradient(circle at 85% 18%, rgba(46, 155, 79, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(29, 95, 168, 0.08) 0%, transparent 42%),
+    linear-gradient(155deg, #F3F8F4 0%, #FFFFFF 54%, #E9F4EC 100%);
+}
+
+.spotlight-gradient {
+  background: linear-gradient(135deg, #0F2A4A 0%, #15457A 58%, #1E7A3E 100%);
+}
+
+.mint-surface {
+  background: linear-gradient(180deg, #F3F8F4 0%, #FFFFFF 100%);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--sahulat-body);
+  font-weight: 500;
+  padding-bottom: 2px;
+  transition: color 0.18s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--sahulat-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: var(--sahulat-green);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Premium Cards & Image Containers
+   ========================================================================== */
+.sahulat-card {
+  background-color: var(--sahulat-white);
+  border: 1px solid var(--sahulat-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(15, 42, 74, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
+}
+
+.sahulat-card:hover {
+  transform: translateY(-4px);
+  border-color: #A8CEB5;
+  box-shadow: 0 18px 34px rgba(15, 42, 74, 0.1);
+}
+
+/* Fallback background gradient behind every photo */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E5F1E9 0%, #D9E8F6 100%);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sahulat-card:hover .media-frame img {
+  transform: scale(1.04);
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(15, 42, 74, 0.92) 0%,
+    rgba(15, 42, 74, 0.45) 48%,
+    rgba(15, 42, 74, 0.05) 100%
+  );
+}
+
+.card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(15, 42, 74, 0.88) 0%,
+    rgba(15, 42, 74, 0.32) 55%,
+    rgba(15, 42, 74, 0.02) 100%
+  );
+}
+
+/* ==========================================================================
+   Buttons & Interactive Controls
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--sahulat-green) 0%, var(--sahulat-fresh-green) 100%);
+  color: var(--sahulat-white);
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(30, 122, 62, 0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--sahulat-white);
+  color: var(--sahulat-navy);
+  font-weight: 600;
+  border: 1px solid var(--sahulat-border);
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--sahulat-mint);
+  border-color: var(--sahulat-green);
+}
+
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--sahulat-navy);
+  color: var(--sahulat-white);
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-navy:hover {
+  background-color: var(--sahulat-blue);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Verified Mark & Booking Status Indicators (Icon + Text + Color)
+   ========================================================================== */
+.verified-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sahulat-green);
+  white-space: nowrap;
+}
+
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background-color: #FEF7E0;
+  color: #8A5A00;
+  border: 1px solid #F4DB96;
+}
+
+.status-confirmed {
+  background-color: #E7F5EC;
+  color: #1E7A3E;
+  border: 1px solid #B2DEC0;
+}
+
+.status-completed {
+  background-color: #E9F2FC;
+  color: #1D5FA8;
+  border: 1px solid #B6D2F2;
+}
+
+.status-cancelled {
+  background-color: #FDECEC;
+  color: #9F2424;
+  border: 1px solid #F3BEBE;
+}
+
+/* ==========================================================================
+   Form Inputs
+   ========================================================================== */
+.sahulat-input {
+  width: 100%;
+  background-color: var(--sahulat-white);
+  border: 1px solid #C6D5CB;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.9375rem;
+  color: var(--sahulat-navy);
+  font-family: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sahulat-input:focus {
+  outline: none;
+  border-color: var(--sahulat-green);
+  box-shadow: 0 0 0 3px rgba(30, 122, 62, 0.16);
+}
+
+/* ==========================================================================
+   Responsive Container & Breakpoints (Mobile 375px, Tablet 768px, Desktop 1280px)
+   ========================================================================== */
+.section-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Mobile Layout (375px and smaller screens) */
+@media (max-width: 767px) {
+  .hero-heading {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .section-padding {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+}
+
+/* Tablet Layout (768px to 1279px) */
+@media (min-width: 768px) {
+  .section-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero-heading {
+    font-size: 2.75rem;
+    line-height: 1.12;
+  }
+
+  .section-padding {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+}
+
+/* Desktop Layout (1280px and wider) */
+@media (min-width: 1280px) {
+  .section-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .hero-heading {
+    font-size: 3.35rem;
+    line-height: 1.08;
+  }
+
+  .section-padding {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+}
+
+/* Accessibility: Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sahulat-card,
+  .media-frame img,
+  .btn-primary,
+  .btn-secondary,
+  .nav-link::after {
+    transition: none;
+  }
+}
